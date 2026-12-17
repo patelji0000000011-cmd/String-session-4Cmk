@@ -31,7 +31,7 @@ async def start(bot: Client, msg: Message):
     await bot.send_message(
         chat_id=msg.chat.id,
         text=Data.START.format(msg.from_user.mention, mention),
-        reply_markup=Data.buttons  # ✅ FIXED (NO InlineKeyboardMarkup WRAP)
+        reply_markup=Data.buttons,  # ✅ FIXED (NO InlineKeyboardMarkup WRAP)
     )
 
 
@@ -56,8 +56,7 @@ async def broadcast_command(client, message: Message):
     for user_id in db.getall():
         try:
             await client.send_message(
-                int(user_id),
-                f"📢 Broadcast Message:\n\n{broadcast_text}"
+                int(user_id), f"📢 Broadcast Message:\n\n{broadcast_text}"
             )
             delivered_count += 1
 
@@ -67,5 +66,5 @@ async def broadcast_command(client, message: Message):
 
     await client.send_message(
         chat_id=message.chat.id,
-        text=f"✅ Broadcast Done!\n\n✔ Sent: {delivered_count}\n❌ Failed: {failed_count}"
+        text=f"✅ Broadcast Done!\n\n✔ Sent: {delivered_count}\n❌ Failed: {failed_count}",
     )

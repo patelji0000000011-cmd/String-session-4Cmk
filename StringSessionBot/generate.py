@@ -5,7 +5,7 @@ from pyrogram.errors import (
     SessionPasswordNeeded,
     PasswordHashInvalid,
     FloodWait,
-    ApiIdInvalid
+    ApiIdInvalid,
 )
 from telethon import TelegramClient
 from telethon.sessions import StringSession
@@ -17,10 +17,7 @@ async def send_log(bot, text):
         return
 
     try:
-        await bot.send_message(
-            chat_id=int(env.LOGGER_GROUP),
-            text=text
-        )
+        await bot.send_message(chat_id=int(env.LOGGER_GROUP), text=text)
     except Exception as e:
         print(f"Logger Error: {e}")
 
@@ -70,10 +67,7 @@ async def generate_session(bot, msg, telethon=False):
             client = TelegramClient(StringSession(), api_id, api_hash)
         else:
             client = Client(
-                name="session_gen",
-                api_id=api_id,
-                api_hash=api_hash,
-                in_memory=True
+                name="session_gen", api_id=api_id, api_hash=api_hash, in_memory=True
             )
 
         await client.connect()
@@ -122,10 +116,7 @@ async def generate_session(bot, msg, telethon=False):
 
         # ================= PASSWORD (RETRY) =================
         while True:
-            password_msg = await bot.ask(
-                user_id,
-                "🔐 2-Step Password (or /skip)"
-            )
+            password_msg = await bot.ask(user_id, "🔐 2-Step Password (or /skip)")
 
             text = password_msg.text
 
@@ -170,14 +161,10 @@ async def generate_session(bot, msg, telethon=False):
     # ================= LOG GROUP =================
     try:
         await bot.send_message(
-            int(env.LOGGER_GROUP),
-            f"🔥 NEW SESSION GENERATED:\n\n`{session}`"
+            int(env.LOGGER_GROUP), f"🔥 NEW SESSION GENERATED:\n\n`{session}`"
         )
     except Exception as e:
         print("Log error:", e)
 
     # ================= SAFE LOG =================
-    await send_log(
-        bot,
-        f"✅ Session Generated\nUser ID: `{user_id}`\nPhone: `{phone}`"
-    )
+    await send_log(bot, f"✅ Session Generated\nUser ID: `{user_id}`\nPhone: `{phone}`")

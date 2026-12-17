@@ -1,4 +1,3 @@
-
 # Asad ALI
 
 from sqlalchemy import Column, BigInteger
@@ -17,10 +16,7 @@ class Users(BASE):
 
 
 # Create table with database connection
-Users.__table__.create(
-    bind=SESSION().get_bind(),
-    checkfirst=True
-)
+Users.__table__.create(bind=SESSION().get_bind(), checkfirst=True)
 
 
 async def num_users():

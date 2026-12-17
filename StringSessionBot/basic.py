@@ -11,9 +11,7 @@ def filter(cmd: str):
 @Client.on_message(filter("help"))
 async def _help(bot: Client, msg: Message):
     await bot.send_message(
-        chat_id=msg.chat.id,
-        text=Data.HELP,
-        reply_markup=Data.home_buttons  # ✅ FIXED
+        chat_id=msg.chat.id, text=Data.HELP, reply_markup=Data.home_buttons  # ✅ FIXED
     )
 
 
@@ -24,7 +22,7 @@ async def about(bot: Client, msg: Message):
         chat_id=msg.chat.id,
         text=Data.ABOUT,
         disable_web_page_preview=True,
-        reply_markup=Data.home_buttons  # ✅ FIXED
+        reply_markup=Data.home_buttons,  # ✅ FIXED
     )
 
 
@@ -35,5 +33,5 @@ async def repo(bot: Client, msg: Message):
         chat_id=msg.chat.id,
         text=Data.REPO,
         disable_web_page_preview=True,
-        reply_markup=Data.home_buttons  # ✅ FIXED
+        reply_markup=Data.home_buttons,  # ✅ FIXED
     )

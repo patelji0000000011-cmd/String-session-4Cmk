@@ -4,22 +4,17 @@ from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 class Data:
 
     generate_single_button = [
-        InlineKeyboardButton(
-            "🔥 sᴛᴀʀᴛ ɢᴇɴᴇʀᴀᴛɪɴɢ sᴇssɪᴏɴ 🔥",
-            callback_data="generate"
-        )
+        InlineKeyboardButton("🔥 sᴛᴀʀᴛ ɢᴇɴᴇʀᴀᴛɪɴɢ sᴇssɪᴏɴ 🔥", callback_data="generate")
     ]
 
     home_buttons = InlineKeyboardMarkup(
         [
             generate_single_button,
-            [InlineKeyboardButton("🏠 ʀᴇᴛᴜʀɴ ʜᴏᴍᴇ 🏠", callback_data="home")]
+            [InlineKeyboardButton("🏠 ʀᴇᴛᴜʀɴ ʜᴏᴍᴇ 🏠", callback_data="home")],
         ]
     )
 
-    generate_button = InlineKeyboardMarkup(
-        [generate_single_button]
-    )
+    generate_button = InlineKeyboardMarkup([generate_single_button])
 
     buttons = InlineKeyboardMarkup(
         [
@@ -27,7 +22,7 @@ class Data:
             [
                 InlineKeyboardButton(
                     "✨ ᴏᴜʀ ᴏᴛʜᴇʀ ʙᴏᴛs ᴀɴᴅ sᴛᴀᴛᴜs ✨",
-                    url="https://t.me/Developer_patel_zoneykruwatell"
+                    url="https://t.me/Developer_patel_zoneykruwatell",
                 )
             ],
             [
@@ -36,8 +31,7 @@ class Data:
             ],
             [
                 InlineKeyboardButton(
-                    "💌 ᴏᴛʜᴇʀ ʙᴏᴛs 💌",
-                    url="https://t.me/Developer_Gaming"
+                    "💌 ᴏᴛʜᴇʀ ʙᴏᴛs 💌", url="https://t.me/Developer_Gaming"
                 )
             ],
         ]

@@ -5,11 +5,8 @@ from pyrogram import Client
 from pyrogram.types import CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton
 from StringSessionBot.generate import generate_session
 
-
 ERROR_MESSAGE = (
-    "⚠️ ᴏᴏᴘs! ᴀɴ ᴇxᴄᴇᴘᴛɪᴏɴ ᴏᴄᴄᴜʀʀᴇᴅ!\n\n"
-    "**ᴇʀʀᴏʀ**: {}\n\n"
-    "ᴘʟᴇᴀsᴇ ᴄᴏɴᴛᴀᴄᴛ sᴜᴘᴘᴏʀᴛ."
+    "⚠️ ᴏᴏᴘs! ᴀɴ ᴇxᴄᴇᴘᴛɪᴏɴ ᴏᴄᴄᴜʀʀᴇᴅ!\n\n" "**ᴇʀʀᴏʀ**: {}\n\n" "ᴘʟᴇᴀsᴇ ᴄᴏɴᴛᴀᴄᴛ sᴜᴘᴘᴏʀᴛ."
 )
 
 
@@ -30,10 +27,7 @@ async def _callbacks(bot: Client, callback_query: CallbackQuery):
             await bot.edit_message_text(
                 chat_id=chat_id,
                 message_id=message_id,
-                text=Data.START.format(
-                    callback_query.from_user.mention,
-                    mention
-                ),
+                text=Data.START.format(callback_query.from_user.mention, mention),
                 reply_markup=Data.buttons,
             )
 
@@ -65,12 +59,10 @@ async def _callbacks(bot: Client, callback_query: CallbackQuery):
                     [
                         [
                             InlineKeyboardButton(
-                                "🧑‍💻 ᴘʏʀᴏɢʀᴀᴍ",
-                                callback_data="pyrogram"
+                                "🧑‍💻 ᴘʏʀᴏɢʀᴀᴍ", callback_data="pyrogram"
                             ),
                             InlineKeyboardButton(
-                                "ᴛᴇʟᴇᴛʜᴏɴ 🧑‍💻",
-                                callback_data="telethon"
+                                "ᴛᴇʟᴇᴛʜᴏɴ 🧑‍💻", callback_data="telethon"
                             ),
                         ]
                     ]
@@ -89,15 +81,11 @@ async def _callbacks(bot: Client, callback_query: CallbackQuery):
 
             except Exception as e:
                 print(traceback.format_exc())
-                await callback_query.message.reply(
-                    ERROR_MESSAGE.format(str(e))
-                )
+                await callback_query.message.reply(ERROR_MESSAGE.format(str(e)))
 
     except Exception as e:
         print(traceback.format_exc())
         try:
-            await callback_query.message.reply(
-                ERROR_MESSAGE.format(str(e))
-            )
+            await callback_query.message.reply(ERROR_MESSAGE.format(str(e)))
         except:
             pass
